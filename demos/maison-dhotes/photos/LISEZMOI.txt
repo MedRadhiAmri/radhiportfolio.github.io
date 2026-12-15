@@ -1,0 +1,15 @@
+Mets tes photos ici. Elles remplacent automatiquement les dessins (aucune modification du code).
+
+Noms attendus (format .jpg, idéalement 1600 px de large, moins de 400 Ko chacune) :
+  hero.jpg   grande photo d'accueil (paysage ou façade de la maison, format horizontal)
+  room1.jpg  Chambre Lavande      room2.jpg  Chambre Olivier      room3.jpg  Suite Cyprès
+  g1.jpg  façade   g2.jpg  piscine   g3.jpg  petit-déjeuner
+  g4.jpg  terrasse au coucher du soleil   g5.jpg  soirée / nuit   g6.jpg  chambre
+
+Où trouver de vraies photos gratuites (usage commercial autorisé) : unsplash.com, pexels.com, pixabay.com
+Recherches utiles : "bed and breakfast bedroom", "provence stone house", "lavender field house",
+  "guesthouse breakfast table", "villa swimming pool hills", "rustic bedroom window".
+
+IMPORTANT : ne copie pas les photos du site, de Booking ou d'Instagram d'une vraie maison d'hôtes
+(droits d'auteur, et ce serait faire passer son établissement pour ton exemple).
+Pour montrer une vraie maison d'hôtes précise, demande son accord écrit.

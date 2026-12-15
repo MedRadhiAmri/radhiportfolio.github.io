@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Garage Auto – Démo interactive</title>
+<meta name="description" content="Démo : site de garage automobile avec comptes clients, rendez-vous en ligne, carnet d’entretien et espace garagiste. Tout reste dans votre navigateur.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f2f5f9;--card:#fff;--ink:#0f1b2d;--mute:#4a5a6e;--line:#dce3ec;--acc:#1b4fd8;--onacc:#fff;--warn:#b4400f;--ok:#17794a;--hero:#0b2447;--hd:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.22,.8,.3,1);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1620;--card:#16212e;--ink:#e8eef5;--mute:#a9b8c8;--line:#263446;--acc:#7aa6ff;--onacc:#06142e;--warn:#ff9a62;--ok:#58d68d;--hero:#1a3157;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,'Segoe UI',Arial,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--hd);letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.04;font-weight:800;margin-bottom:16px}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.1;font-weight:800;margin-bottom:18px}
+h3{font-size:19px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 12px}.mute{color:var(--mute)}
+a{color:var(--acc);font-weight:600}
+section{padding:40px 0}
+.hero{background:var(--hero);color:#fff;border-radius:0 0 28px 28px;padding:28px 0 56px}
+.hero .w>div:first-child{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:48px;font-weight:600;color:#c9d6ea}
+.hero p{color:#c9d6ea;font-size:19px;max-width:640px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tag{font-size:14px;font-weight:700;padding:4px 12px;border-radius:99px;border:1px solid var(--line)}
+.hero .tag{border-color:#7f96bb;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:stretch}
+.flow .card b{font-family:var(--hd);color:var(--acc);font-size:15px;display:block;margin-bottom:6px}
+button,.btn{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:transform .18s var(--ease),background-color .2s}
+button:hover,.btn:hover{transform:translateY(-1px)}button:active{transform:scale(.98)}
+button.p{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+button.sm{min-height:34px;padding:0 12px;font-size:14px;border-color:var(--warn);color:var(--warn)}
+button.t{border-style:dashed}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{display:block;font-weight:600;font-size:15px;margin:12px 0 5px}
+input,select{font:inherit;width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.demo{border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,28px);background:var(--card)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.bar>div{min-width:230px}.bar label{margin-top:0}
+.pane{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:11px 0;border-top:1px solid var(--line);animation:pop .3s var(--ease) both}
+.row:first-of-type{border-top:0}
+.st0{border-color:var(--warn);color:var(--warn)}.st1,.st2{border-color:var(--acc);color:var(--acc)}.st3{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.log{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0;padding:0;list-style:none}
+.log li{padding:3px 0}.log .ok{color:var(--ok)}.log .ko{color:var(--warn)}
+.msg{min-height:1.4em;font-size:15px;color:var(--mute)}
+footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+@keyframes pop{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+#dev{position:fixed;bottom:14px;inset-inline-end:14px;z-index:40;box-shadow:0 8px 24px #0004}
+</style>
+</head>
+<body>
+<header class="hero"><div class="w">
+<div><span><span data-name>Ton Nom</span> · Portfolio</span><span>Démo interactive</span></div>
+<h1>Un site de garage avec rendez-vous en ligne et espace admin.</h1>
+<p>Vitrine, comptes clients, prise de rendez-vous, suivi de statut et carnet d’entretien, avec un espace garagiste réservé à l’administrateur. Essayez-le comme un vrai client.</p>
+<div class="tags"><span class="tag">Rendez-vous en ligne</span><span class="tag">Comptes clients</span><span class="tag">Carnet d’entretien</span><span class="tag">Prix en DT</span></div>
+</div></header>
+<main class="w">
+<section><h2>Pour quel besoin ?</h2><p class="mute" style="max-width:700px">Un garage indépendant veut recevoir ses rendez-vous sans passer la journée au téléphone, suivre l’avancement de chaque voiture et garder l’historique de chaque véhicule avec son kilométrage, sans outil compliqué.</p></section>
+<section><h2>Fonctionnalités</h2><div class="grid">
+<div class="card"><h3>Vitrine</h3><p class="mute" style="margin:0">Services, déroulement d’un rendez-vous, FAQ, horaires, itinéraire et bouton d’appel ou WhatsApp.</p></div>
+<div class="card"><h3>Comptes clients</h3><p class="mute" style="margin:0">Inscription et connexion. Chaque client ne voit que ses propres données.</p></div>
+<div class="card"><h3>Rendez-vous</h3><p class="mute" style="margin:0">Véhicule, plaque, kilométrage, motif (entretien, panne, géométrie…), date et créneau.</p></div>
+<div class="card"><h3>Suivi et carnet</h3><p class="mute" style="margin:0">Statut de « En attente » à « Terminé », puis travaux, kilométrage et montant de chaque visite.</p></div>
+<div class="card"><h3>Espace garagiste</h3><p class="mute" style="margin:0">Liste des rendez-vous, statuts, ajout et suppression, enregistrement des visites. Accessible au seul administrateur.</p></div>
+<div class="card"><h3>Interface</h3><p class="mute" style="margin:0">Responsive, mode sombre automatique, animations réduites si l’appareil le demande.</p></div>
+</div></section>
+<section><h2>Comment ça marche</h2>
+<div class="flow">
+<div class="card"><b>1 · Le site</b>Une page rapide qui s’adapte au téléphone, à mettre dans votre bio Instagram ou sur Google Maps.</div>
+<div class="card"><b>2 · Les règles d’accès</b>Chaque client ne voit que ses propres rendez-vous. Seul le garagiste voit et gère tout.</div>
+<div class="card"><b>3 · Les données</b>Sur un vrai site : une base de données sécurisée. Dans cette démo : votre navigateur, rien n’est envoyé sur Internet.</div>
+</div>
+<p class="mute" style="margin-top:16px;max-width:740px">La démo applique les mêmes règles qu’un vrai site, mais tout est simulé sur votre appareil. Essayez de lire les données d’un autre client : le journal montre que c’est refusé.</p></section>
+<section><h2>Démo interactive</h2>
+<div class="demo">
+<div class="bar"><div><label for="who">Se connecter en tant que</label><select id="who"></select></div><button class="t" id="reset">Réinitialiser la démo</button></div>
+<div id="app"></div>
+<h3 style="margin:22px 0 8px">Journal de sécurité</h3>
+<div class="pane"><ul class="log" id="log" aria-live="polite"></ul></div>
+</div></section>
+<section><h2>Un site comme celui-ci pour votre garage ?</h2><p class="mute" style="max-width:640px">Parlons-en sur WhatsApp : je l’adapte à votre garage (nom, services, horaires, tarifs et photos).</p><p><a class="btn p" data-dev target="_blank" rel="noopener">Je veux le même site</a></p></section>
+</main>
+<footer><div class="w">© <span data-name>Ton Nom</span> · Démo interactive : garage fictif, données d’exemple.</div></footer>
+<a class="btn p" id="dev" data-dev target="_blank" rel="noopener">Je veux le même site</a>
+<script>
+/* ===== A MODIFIER ===== */
+const NAME="Ton Nom",DEV_PHONE="21698000000"; // ton nom + ton numéro WhatsApp (216 + 8 chiffres)
+const $=s=>document.querySelector(s);
+function h(t,a={},...c){const e=document.createElement(t);for(const k in a){if(k==='class')e.className=a[k];else if(k.startsWith('on'))e.addEventListener(k.slice(2),a[k]);else e.setAttribute(k,a[k])}for(const x of c.flat())if(x!=null&&x!==false)e.append(x.nodeType?x:document.createTextNode(String(x)));return e}
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const fd=d=>new Date(d+'T00:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
+const uid=()=>Math.random().toString(36).slice(2,8);
+const STATUS=['En attente','Confirmé','En cours','Terminé'];
+const PROBLEMS=['Entretien régulier','Vidange','Panne','Géométrie / parallélisme','Freins','Pneus','Climatisation','Visite technique','Diagnostic'];
+const SLOTS=['08:00','09:00','10:30','14:00','16:00'];
+const USERS={salma:{id:'u1',name:'Salma',role:'client'},yassine:{id:'u2',name:'Yassine',role:'client'},garage:{id:'adm',name:'Garagiste',role:'admin'}};
+const KEY='portfolio_garage_demo_v2';
+const seed=()=>({'appts/u1':{items:[{id:'a1',car:'Renault Clio 2016',plate:'123 TUN 4567',km:84500,problem:'Entretien régulier',date:addDays(3),time:'09:00'}]},'status/u1':{map:{a1:'Confirmé'}},
+ 'history/u1/items/h1':{date:addDays(-120),reason:'Vidange + filtres',mileage:78200,amount:120},'history/u1/items/h2':{date:addDays(-400),reason:'Plaquettes avant',mileage:66900,amount:160},
+ 'appts/u2':{items:[{id:'a2',car:'Peugeot 208 2019',plate:'245 TUN 8821',km:52300,problem:'Panne',date:addDays(5),time:'14:00'}]},'status/u2':{map:{a2:'En attente'}},
+ 'history/u2/items/h3':{date:addDays(-60),reason:'Diagnostic électrique',mileage:50100,amount:50}});
+let DB=null;try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!DB)DB=seed();
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+let cur='salma',LOG=[];
+/* Règles d'accès (même logique que les règles RLS de la version en ligne) */
+function can(op,path,u){if(u.role==='admin')return true;if(path==='appts/'+u.id)return true;
+ return op==='read'&&(path==='status/'+u.id||path.startsWith('history/'+u.id+'/items/'))}
+function log(op,path,ok){LOG.unshift({u:USERS[cur].name,op,path,ok,t:new Date().toLocaleTimeString('fr-FR')});LOG=LOG.slice(0,8);drawLog()}
+const api={
+ get(p){const ok=can('read',p,USERS[cur]);log('GET',p,ok);if(!ok)throw new Error('Refusé');return DB[p]},
+ list(prefix){const rows=Object.keys(DB).filter(p=>p.startsWith(prefix)&&can('read',p,USERS[cur]));log('LIST',prefix+'*',true);return rows.map(p=>[p,DB[p]])},
+ set(p,d){const ok=can('write',p,USERS[cur]);log('PUT',p,ok);if(!ok)throw new Error('Refusé');DB[p]=d;persist()},
+ del(p){const ok=can('write',p,USERS[cur]);log('DELETE',p,ok);if(!ok)throw new Error('Refusé');delete DB[p];persist()}};
+function drawLog(){const l=$('#log');l.replaceChildren(...(LOG.length?LOG.map(x=>h('li',{class:x.ok?'ok':'ko'},x.t+' · '+x.u+' · '+x.op+' '+x.path+' → '+(x.ok?'200 OK':'403 refusé par la règle'))):[h('li',{class:'mute'},'Aucune requête pour le moment.')]))}
+const fld=(l,el)=>{const id='f'+uid();el.id=id;return h('div',{},h('label',{for:id},l),el)};
+const sel=(o,v)=>{const s=h('select',{},o.map(x=>h('option',{value:Array.isArray(x)?x[0]:x},Array.isArray(x)?x[1]:x)));if(v)s.value=v;return s};
+const badge=s=>{const i=Math.max(0,STATUS.indexOf(s||'En attente'));return h('span',{class:'tag st'+i},STATUS[i])};
+const money=v=>Number(v).toLocaleString('fr-FR')+' DT';
+function client(){const u=USERS[cur],msg=h('div',{class:'msg','aria-live':'polite'}),
+ car=h('input',{type:'text',placeholder:'ex. Renault Clio 2016'}),prob=sel(PROBLEMS),date=h('input',{type:'date',value:addDays(7)}),time=sel(SLOTS,'09:00');
+ const items=(DB['appts/'+u.id]||{}).items||[];const sts=(DB['status/'+u.id]||{}).map||{};
+ const book=()=>{if(!car.value.trim()){msg.textContent='Indiquez le véhicule.';return}try{const d=api.get('appts/'+u.id)||{items:[]};d.items=d.items.concat({id:uid(),car:car.value.trim(),plate:'',km:'',problem:prob.value,date:date.value,time:time.value});api.set('appts/'+u.id,d);draw()}catch(e){msg.textContent=e.message}};
+ const ups=h('div'),hist=h('div');
+ items.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(x=>ups.append(h('div',{class:'row'},h('div',{},h('strong',{},fd(x.date)+' à '+x.time),h('div',{class:'mute'},x.car+' — '+x.problem)),h('div',{style:'display:flex;gap:8px;align-items:center'},badge(sts[x.id]),(sts[x.id]||'En attente')==='En attente'&&h('button',{class:'sm',onclick:()=>{const d=api.get('appts/'+u.id);d.items=d.items.filter(y=>y.id!==x.id);api.set('appts/'+u.id,d);draw()}},'Annuler')))));
+ if(!items.length)ups.append(h('div',{class:'mute'},'Aucun rendez-vous.'));
+ const hs=api.list('history/'+u.id+'/items/').map(r=>r[1]).sort((a,b)=>b.date.localeCompare(a.date));
+ hs.forEach(x=>hist.append(h('div',{class:'row'},h('div',{},h('strong',{},fd(x.date)),h('div',{class:'mute'},x.reason)),h('div',{style:'display:flex;gap:8px'},h('span',{class:'tag'},x.mileage.toLocaleString('fr-FR')+' km'),h('span',{class:'tag'},money(x.amount))))));
+ if(!hs.length)hist.append(h('div',{class:'mute'},'Aucune visite enregistrée.'));
+ const other=cur==='salma'?'u2':'u1';
+ const t1=()=>{try{api.get('appts/'+other);msg.textContent='Accès accordé (anormal).'}catch(e){msg.textContent='Lecture des données d’un autre client : refusée ✓'}};
+ const t2=()=>{try{api.set('status/'+u.id,{map:{a1:'Terminé'}});msg.textContent='Modification acceptée (anormal).'}catch(e){msg.textContent='Auto-validation du statut : refusée ✓'}};
+ $('#app').replaceChildren(h('div',{class:'grid'},
+  h('div',{class:'pane'},h('h3',{},'Réserver'),fld('Véhicule',car),fld('Motif',prob),h('div',{class:'grid'},fld('Date',date),fld('Créneau',time)),h('div',{style:'margin-top:14px'},h('button',{class:'p',onclick:book},'Demander ce rendez-vous'))),
+  h('div',{class:'pane'},h('h3',{},'Mes rendez-vous'),ups)),
+  h('div',{class:'grid',style:'margin-top:16px'},h('div',{class:'pane'},h('h3',{},'Carnet d’entretien'),hist),
+  h('div',{class:'pane'},h('h3',{},'Tester la sécurité'),h('p',{class:'mute',style:'font-size:15px'},'Essayez d’enfreindre les règles et regardez le journal.'),h('div',{style:'display:flex;gap:8px;flex-wrap:wrap'},h('button',{class:'t',onclick:t1},'Lire un autre client'),h('button',{class:'t',onclick:t2},'Valider mon propre statut')),msg)))}
+function admin(){const msg=h('div',{class:'msg','aria-live':'polite'}),list=h('div'),rows=[];
+ api.list('appts/').forEach(([p,d])=>{const cid=p.split('/')[1];const sts=(api.get('status/'+cid)||{map:{}}).map;(d.items||[]).forEach(x=>rows.push({...x,cid,st:sts[x.id]||'En attente'}))});
+ rows.sort((a,b)=>a.date.localeCompare(b.date));
+ rows.forEach(x=>{const nm=Object.values(USERS).find(u=>u.id===x.cid).name;const s=sel(STATUS,x.st);s.setAttribute('aria-label','Statut');s.style.width='auto';
+  s.addEventListener('change',()=>{const d=api.get('status/'+x.cid)||{map:{}};d.map[x.id]=s.value;api.set('status/'+x.cid,d);draw()});
+  list.append(h('div',{class:'row'},h('div',{},h('strong',{},fd(x.date)+' à '+x.time),h('div',{class:'mute'},nm+' — '+x.car+' — '+x.problem)),h('div',{style:'display:flex;gap:8px;align-items:center'},s,h('button',{class:'sm',onclick:()=>{const d=api.get('appts/'+x.cid);d.items=d.items.filter(y=>y.id!==x.id);api.set('appts/'+x.cid,d);draw()}},'Supprimer'))))});
+ if(!rows.length)list.append(h('div',{class:'mute'},'Aucun rendez-vous.'));
+ const cs=sel([['u1','Salma'],['u2','Yassine']]),w=h('input',{type:'text',placeholder:'Travaux effectués'}),k=h('input',{type:'number',min:'0',placeholder:'Kilométrage'}),a=h('input',{type:'number',min:'0',placeholder:'Montant (DT)'});
+ const add=()=>{if(!w.value.trim()||k.value===''){msg.textContent='Travaux et kilométrage obligatoires.';return}api.set('history/'+cs.value+'/items/'+uid(),{date:addDays(0),reason:w.value.trim(),mileage:Number(k.value),amount:Number(a.value||0)});msg.textContent='Visite enregistrée ✓ Reconnectez-vous en client pour la voir.'};
+ $('#app').replaceChildren(h('div',{class:'grid'},h('div',{class:'pane'},h('h3',{},'Tous les rendez-vous'),list),
+  h('div',{class:'pane'},h('h3',{},'Enregistrer une visite'),fld('Client',cs),fld('Travaux',w),fld('Kilométrage',k),fld('Montant (DT)',a),h('div',{style:'margin-top:14px'},h('button',{class:'p',onclick:add},'Enregistrer')),msg)))}
+function draw(){USERS[cur].role==='admin'?admin():client()}
+const who=$('#who');who.replaceChildren(...Object.entries(USERS).map(([k,u])=>h('option',{value:k},u.name+' ('+(u.role==='admin'?'administrateur':'client')+')')));
+who.addEventListener('change',()=>{cur=who.value;draw()});
+$('#reset').addEventListener('click',()=>{DB=seed();persist();LOG=[];drawLog();draw()});
+document.querySelectorAll('[data-name]').forEach(e=>e.textContent=NAME);
+document.querySelectorAll('[data-dev]').forEach(e=>e.href='https://wa.me/'+DEV_PHONE+'?text='+encodeURIComponent('Salam, j’ai testé votre démo de garage et je voudrais un site pour mon garage.'));
+drawLog();draw();
+</script>
+<a id="pb" href="../../" style="position:fixed;bottom:14px;inset-inline-start:14px;z-index:60;background:#0b1d33;color:#fff;padding:9px 16px;border-radius:99px;font:600 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px #0004">&larr; Portfolio</a><script>if(self!==top)["pb","dev","demo"].forEach(function(i){var e=document.getElementById(i);if(e)e.remove()})</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+PACK DE PROMPTS : 10 images réalistes générées par IA pour "Maison Lavandine" (maison d'hôtes fictive, Provence)
+
+Outils possibles : ChatGPT (images), Google Gemini / Imagen, Midjourney, Adobe Firefly, Ideogram, Leonardo.
+Vérifie dans les conditions de l'outil que l'usage commercial des images est autorisé.
+
+ASTUCES POUR QUE TOUTES LES IMAGES SOIENT COHÉRENTES
+- Colle toujours le BLOC MAISON (la même description de la maison) dans les prompts d'extérieur.
+- Colle le BLOC STYLE à la fin de chaque prompt.
+- Génère 3 à 4 variantes de chaque image et garde la plus crédible.
+- Dans la même conversation (ChatGPT / Gemini), demande : "même maison, même style que l'image précédente".
+- Regarde de près : lits déformés, fenêtres en double, ombres bizarres. Si ça se voit, régénère.
+
+BLOC MAISON
+a two-storey Provençal stone farmhouse (mas) with pale limestone walls, terracotta tile roof, lavender-blue wooden shutters, a small stone chimney and an arched wooden front door, surrounded by lavender fields, olive trees and tall cypress trees, rolling hills of the Luberon in the distance
+
+BLOC STYLE (à ajouter à chaque prompt)
+photorealistic, shot on a full-frame camera, 35mm lens, natural soft light, high detail, realistic textures, professional travel and hospitality photography, no text, no watermark, no people
+
+------------------------------------------------------------------
+hero.jpg   (format 16:9, horizontal)
+Wide establishing shot of [BLOC MAISON], with a rectangular swimming pool in the foreground, golden hour light, clear sky with a few soft clouds. [BLOC STYLE]
+
+room1.jpg  (4:3)   Chambre Lavande
+Interior of a charming guesthouse bedroom with a double bed with white linen and lavender-purple throw, exposed stone wall, old wooden beams, a window looking onto lavender fields, soft morning light, a small bedside lamp, woven rug. [BLOC STYLE]
+
+room2.jpg  (4:3)   Chambre Olivier
+Interior of a guesthouse bedroom with two twin beds with white linen and olive-green blankets, aged oak parquet floor, large window overlooking an olive orchard, a small wooden desk, soft daylight, rustic Provençal style. [BLOC STYLE]
+
+room3.jpg  (4:3)   Suite Cyprès
+Interior of a spacious guesthouse suite with a king bed, a small sitting area with an armchair, a plant, warm golden accents, glass door opening onto a private stone terrace with cypress trees outside, warm afternoon light. [BLOC STYLE]
+
+g1.jpg  (1:1)   La façade au soleil
+Front view of [BLOC MAISON], bright midday sun, blue sky, gravel path leading to the door, lavender in front. [BLOC STYLE]
+
+g2.jpg  (1:1)   La piscine
+Rectangular swimming pool with turquoise water in a Provençal garden, white sun loungers, stone terrace, lavender and olive trees, the stone farmhouse softly visible behind, bright summer day. [BLOC STYLE]
+
+g3.jpg  (1:1)   Le petit-déjeuner
+Breakfast table outdoors under a pergola: croissants, fresh bread, apricot jam jars, fruit, coffee and a teapot on a lavender-and-white gingham tablecloth, a small vase of lavender, soft morning light, shallow depth of field. [BLOC STYLE]
+
+g4.jpg  (16:9)   Soirée sur la terrasse
+Stone terrace of [BLOC MAISON] at sunset, a long wooden table set for dinner with candles and string lights, orange and pink sky over lavender fields. [BLOC STYLE]
+
+g5.jpg  (1:1)   Nuit étoilée
+[BLOC MAISON] at night under a starry sky, warm light glowing from the windows, a soft glow on the stone walls, cypress trees silhouetted. [BLOC STYLE]
+
+g6.jpg  (1:1)   La chambre
+Close-up of a cozy bed in a stone guesthouse room, linen pillows, lavender bouquet on the bedside table, morning light through the window. [BLOC STYLE]
+
+------------------------------------------------------------------
+APRÈS LA GÉNÉRATION
+1. Renomme les fichiers exactement : hero.jpg, room1.jpg, room2.jpg, room3.jpg, g1.jpg ... g6.jpg
+2. Réduis-les (squoosh.app) : ~1600 px de large, moins de 400 Ko chacune, sinon le site sera lent.
+3. Mets-les dans ce dossier "photos/", à côté de index.html : elles remplacent les dessins automatiquement.
+
+HONNÊTETÉ
+Indique que ce sont des images générées (la page le dit déjà dans la galerie et le pied de page).
+Pour un VRAI client, remplace-les par ses vraies photos : il ne faut jamais promettre au voyageur une chambre
+qui n'existe pas.

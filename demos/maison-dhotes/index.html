@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Lavandine – Maison d'hôtes en Provence (exemple fictif)</title>
+<meta name="description" content="Exemple de landing page pour maison d'hôtes : chambres, expériences, galerie, demande de réservation. Établissement fictif, illustrations non réelles.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#23291f;--mut:#6a7164;--bg:#faf8f4;--olive:#55663a;--lav:#7d62b0;--gold:#c8964b;--line:#e6e1d6}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font:16px/1.65 Jost,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.logo,.num{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1140px;margin:auto;padding:0 22px}
+header{position:fixed;top:0;inset-inline:0;z-index:30;color:#fff;transition:background .4s,color .4s,box-shadow .4s}
+header.sc{background:#faf8f4f2;color:var(--ink);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(8px)}
+.nav{display:flex;align-items:center;gap:26px;height:70px}
+.logo{font-size:1.6rem;font-style:italic;margin-inline-end:auto}
+nav{display:flex;gap:26px;font-size:.92rem;letter-spacing:.04em}
+nav a{opacity:.85;transition:opacity .2s}nav a:hover{opacity:1}
+@media(max-width:820px){nav{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#fff;border:0;border-radius:99px;padding:13px 28px;font-weight:600;letter-spacing:.03em;cursor:pointer;transition:transform .3s,box-shadow .3s,background .3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px #c8964b55}
+.btn.line{background:transparent;border:1.5px solid currentColor;color:inherit}.btn.line:hover{box-shadow:none;background:#ffffff22}
+.btn.sm{padding:9px 20px;font-size:.88rem}
+.art svg,.art img,.tile img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.art img,.tile img{transition:transform .9s}.room:hover .art img{transform:scale(1.07)}.tile:hover img{transform:scale(1.08)}
+#hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden;color:#fff;background:#bcd9ea}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#141a10dd 0,#141a1066 38%,transparent 65%),linear-gradient(to bottom,#0006,transparent 22%)}
+.hc{position:relative;z-index:2;padding-bottom:130px}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:.78rem;color:#ffe3b0;margin-bottom:14px}
+#hero h1{font-size:clamp(3rem,9vw,6.4rem);line-height:.98;font-weight:500;max-width:11ch}
+#hero h1 em{color:#ffe3b0}
+#hero p{max-width:46ch;margin:18px 0 26px;font-size:1.1rem;opacity:.93}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.s{animation:up 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.14s + .2s)}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}.rv.on{opacity:1;transform:none}
+.sun{transform-box:fill-box;transform-origin:center;animation:pu 6s ease-in-out infinite}
+@keyframes pu{50%{transform:scale(1.08)}}
+.cl{animation:dr 50s ease-in-out infinite alternate}@keyframes dr{to{transform:translateX(90px)}}
+.book{position:relative;z-index:5;margin-top:-62px}
+.bk{background:#fff;border-radius:22px;box-shadow:0 30px 70px #23291f26;padding:22px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:end;animation:up 1s .9s both}
+.bk label{display:grid;gap:4px;font-size:.74rem;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);font-weight:600}
+.bk input,.bk select{border:1.5px solid var(--line);border-radius:12px;padding:12px;background:#fff;font-size:1rem;text-transform:none;letter-spacing:0;color:var(--ink);width:100%}
+.bk input:focus,.bk select:focus{outline:0;border-color:var(--gold)}
+#est{grid-column:1/-1;display:none;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;background:var(--bg);border-radius:14px;padding:14px 18px}
+#est.on{display:flex;animation:up .5s both}
+#est b{font:600 1.6rem 'Cormorant Garamond',serif}
+#err{grid-column:1/-1;color:#b3402a;font-size:.9rem;min-height:1.2em}
+.ok{display:none;grid-column:1/-1;background:#eef3e6;border-radius:14px;padding:16px 18px;color:var(--olive)}.ok.on{display:block;animation:up .5s both}
+.strip{display:flex;gap:10px 34px;flex-wrap:wrap;justify-content:center;padding:46px 0 10px;color:var(--mut);font-size:.95rem;letter-spacing:.06em}
+.strip span::before{content:"✦";color:var(--gold);margin-inline-end:10px}
+section{padding:78px 0}
+.sh{text-align:center;max-width:620px;margin:0 auto 46px}
+.sh h2{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.05}.sh p{color:var(--mut);margin-top:10px}
+.rooms{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.room{background:#fff;border-radius:22px;overflow:hidden;border:1px solid var(--line);transition:transform .45s,box-shadow .45s}
+.room:hover{transform:translateY(-8px);box-shadow:0 28px 56px #23291f1c}
+.room .art{position:relative;aspect-ratio:4/3;overflow:hidden}.room .art svg{transition:transform .9s}.room:hover .art svg{transform:scale(1.07)}
+.rb{padding:22px}.rb h3{font-size:1.9rem}.rb p{color:var(--mut);font-size:.95rem;margin:4px 0 12px}
+.am{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.am span{background:var(--bg);border-radius:99px;padding:3px 12px;font-size:.8rem}
+.rf{display:flex;justify-content:space-between;align-items:center}.rf b{font:600 1.7rem 'Cormorant Garamond',serif}.rf small{color:var(--mut)}
+.dark{background:#2a3322;color:#f2eee3}
+.dark .sh p{color:#b9c1ad}
+.xp{display:grid;gap:0 60px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.xp div{display:grid;grid-template-columns:70px 1fr;gap:6px;padding:26px 0;border-top:1px solid #ffffff26}
+.num{font-size:2.6rem;color:var(--gold);font-style:italic;line-height:1}
+.xp h3{font-size:1.7rem}.xp p{color:#b9c1ad;font-size:.95rem}
+.gal{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:800px){.gal{grid-template-columns:repeat(4,1fr);grid-auto-rows:210px}.gal .w{grid-column:span 2}.gal .t{grid-row:span 2}}
+.tile{position:relative;overflow:hidden;border-radius:18px;min-height:170px}.tile svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .9s}.tile:hover svg{transform:scale(1.08)}
+.tile i{position:absolute;z-index:2;inset-inline:0;bottom:0;padding:26px 16px 12px;color:#fff;font-style:normal;font-size:.9rem;background:linear-gradient(transparent,#0008);transform:translateY(100%);transition:transform .4s}.tile:hover i{transform:none}
+.revs{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.rev{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px}.rev q{display:block;font:italic 500 1.35rem/1.4 'Cormorant Garamond',serif;quotes:none;margin:10px 0 14px}.rev b{font-size:.9rem}.rev span{color:var(--gold);letter-spacing:3px}
+details{border-bottom:1px solid var(--line);padding:18px 0;max-width:760px;margin:auto}
+summary{cursor:pointer;font:500 1.4rem 'Cormorant Garamond',serif;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--gold);font-size:1.6rem;transition:transform .3s}details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mut);margin-top:8px;animation:up .5s both}
+.contact{display:grid;gap:30px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:center}
+.contact h2{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.05}
+.contact dl{display:grid;gap:14px}.contact dt{font-size:.75rem;text-transform:uppercase;letter-spacing:.14em;color:var(--mut)}
+footer{background:#1c2217;color:#aeb5a2;padding:30px 0 90px;font-size:.88rem;text-align:center}
+.demo{position:fixed;bottom:16px;inset-inline-end:16px;z-index:40;box-shadow:0 10px 28px #0003}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="wrap nav">
+ <a class="logo" href="#">Maison Lavandine</a>
+ <nav><a href="#chambres">Chambres</a><a href="#experiences">Expériences</a><a href="#galerie">Galerie</a><a href="#avis">Avis</a><a href="#contact">Contact</a></nav>
+ <a class="btn sm" href="#reserver">Réserver</a>
+</div></header>
+
+<section id="hero" style="padding:0">
+ <div class="art" id="heroart" aria-hidden="true"></div>
+ <div class="wrap hc">
+  <p class="eyebrow s" style="--i:0">Luberon · Provence</p>
+  <h1 class="s" style="--i:1">Un refuge entre <em>lavandes</em> et oliviers</h1>
+  <p class="s" style="--i:2">Trois chambres de charme dans un mas en pierre, une piscine face aux collines et un petit-déjeuner préparé chaque matin avec les produits du marché.</p>
+  <div class="cta s" style="--i:3"><a class="btn" href="#reserver">Vérifier les dates</a><a class="btn line" href="#chambres">Découvrir les chambres</a></div>
+ </div>
+</section>
+
+<div class="wrap book" id="reserver"><form class="bk" id="bk" novalidate>
+ <label>Arrivée<input type="date" id="din" required></label>
+ <label>Départ<input type="date" id="dout" required></label>
+ <label>Voyageurs<select id="gst"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+ <label>Chambre<select id="rm"></select></label>
+ <button class="btn" type="submit">Demander la réservation</button>
+ <div id="est"><span id="estt"></span><b id="estp"></b></div>
+ <p id="err" role="alert"></p>
+ <div class="ok" id="ok" role="status">Merci ! Votre demande est prête : WhatsApp s'ouvre pour l'envoyer à l'hôte. Réponse sous 24 h.</div>
+</form></div>
+
+<div class="wrap strip rv"><span>Petit-déjeuner maison</span><span>Piscine</span><span>Wifi gratuit</span><span>Parking privé</span><span>Animaux acceptés</span></div>
+
+<section id="chambres"><div class="wrap">
+ <div class="sh rv"><h2>Trois chambres, trois ambiances</h2><p>Chacune a sa vue, sa lumière et sa salle de bain privée.</p></div>
+ <div class="rooms" id="rooms"></div>
+</div></section>
+
+<section class="dark" id="experiences"><div class="wrap">
+ <div class="sh rv"><h2>Vivre la Provence, simplement</h2><p>Ici, le temps ralentit. Quelques idées pour l'étirer.</p></div>
+ <div class="xp">
+  <div class="rv"><span class="num">01</span><span><h3>Table d'hôtes</h3><p>Un dîner partagé, le jeudi et le samedi, avec les légumes du potager.</p></span></div>
+  <div class="rv" style="--d:100ms"><span class="num">02</span><span><h3>Marché du village</h3><p>On vous accompagne le samedi matin, panier au bras.</p></span></div>
+  <div class="rv" style="--d:200ms"><span class="num">03</span><span><h3>Randonnées</h3><p>Sentiers balisés au départ de la maison, cartes offertes.</p></span></div>
+  <div class="rv" style="--d:300ms"><span class="num">04</span><span><h3>Cours de cuisine</h3><p>Ratatouille, tapenade et tarte aux abricots, en petit groupe.</p></span></div>
+ </div>
+</div></section>
+
+<section id="galerie"><div class="wrap">
+ <div class="sh rv"><h2>La maison en images</h2><p>Images d'exemple générées par IA, non réelles.</p></div>
+ <div class="gal">
+  <div class="tile w t rv" data-art="g1"><i>La façade au soleil</i></div>
+  <div class="tile rv" data-art="g2" style="--d:80ms"><i>La piscine</i></div>
+  <div class="tile rv" data-art="g3" style="--d:160ms"><i>Le petit-déjeuner</i></div>
+  <div class="tile w rv" data-art="g4" style="--d:80ms"><i>Soirée sur la terrasse</i></div>
+  <div class="tile rv" data-art="g5" style="--d:160ms"><i>Nuit étoilée</i></div>
+  <div class="tile rv" data-art="g6" style="--d:240ms"><i>La chambre Lavande</i></div>
+ </div>
+</div></section>
+
+<section id="avis" style="background:#f1ede3"><div class="wrap">
+ <div class="sh rv"><h2>Ils ont séjourné ici</h2></div>
+ <div class="revs">
+  <div class="rev rv"><span>★★★★★</span><q>Le silence, la lumière et ce petit-déjeuner… on a prolongé d'une nuit.</q><b>Claire · Lyon</b></div>
+  <div class="rev rv" style="--d:100ms"><span>★★★★★</span><q>Un accueil chaleureux et des conseils de balades que l'on n'aurait jamais trouvés seuls.</q><b>Thomas · Bruxelles</b></div>
+  <div class="rev rv" style="--d:200ms"><span>★★★★★</span><q>La suite avec sa terrasse est un vrai coup de cœur. Nous reviendrons.</q><b>Elena · Madrid</b></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="sh rv"><h2>Questions fréquentes</h2></div>
+ <details class="rv"><summary>À quelle heure arrive-t-on ?</summary><p>L'arrivée se fait de 16 h à 20 h, le départ avant 11 h. Une arrivée plus tard est possible sur demande.</p></details>
+ <details class="rv"><summary>Le petit-déjeuner est-il inclus ?</summary><p>Oui, il est servi de 8 h à 10 h, sous la pergola ou au salon selon la météo.</p></details>
+ <details class="rv"><summary>Les animaux sont-ils acceptés ?</summary><p>Oui, les petits chiens sont les bienvenus, sans supplément.</p></details>
+ <details class="rv"><summary>Quelles sont les conditions d'annulation ?</summary><p>Annulation gratuite jusqu'à 7 jours avant l'arrivée, ensuite la première nuit est due.</p></details>
+</div></section>
+
+<section id="contact" style="padding-top:20px"><div class="wrap contact">
+ <div class="rv"><h2>Écrivez-nous, on vous répond vite</h2></div>
+ <dl class="rv" style="--d:100ms"><div><dt>Adresse</dt><dd>Chemin des Lavandes · Luberon, Provence</dd></div><div><dt>Téléphone</dt><dd>+33 6 00 00 00 00</dd></div><div><dt>Email</dt><dd>bonjour@maison-lavandine.example</dd></div><a class="btn" id="waBtn" target="_blank" rel="noopener" style="justify-self:start">Écrire sur WhatsApp</a></dl>
+</div></section>
+
+<footer><div class="wrap">Maison Lavandine est un établissement fictif créé comme exemple de site. Images d'exemple générées par IA, non réelles. © 2026</div></footer>
+<a class="btn demo" id="demo" target="_blank" rel="noopener">Je veux le même site</a>
+
+<script>
+/* ===== A MODIFIER ===== */
+const PHONE="33600000000";      // numéro WhatsApp de la maison d'hôtes
+const DEV_PHONE="21698000000";  // TON numéro (bouton "Je veux le même site")
+const DEMO=true;                // false pour un vrai client
+const CLEAN=30;                 // frais de ménage (DT)
+const ROOMS=[
+ {n:"Chambre Lavande",p:180,d:"Lit double, vue sur les champs de lavande.",a:["2 pers.","Douche","Climatisation"],art:"r1"},
+ {n:"Chambre Olivier",p:230,d:"Deux lits jumeaux, parquet ancien, vue sur le verger.",a:["2 à 3 pers.","Baignoire","Bureau"],art:"r2"},
+ {n:"Suite Cyprès",p:320,d:"Grande suite avec salon et terrasse privée.",a:["2 à 4 pers.","Terrasse","Petit salon"],art:"r3"}
+];
+/* ===== illustrations générées en code (aucune photo réelle) ===== */
+let gid=0;
+const PAL={day:{sky:["#9fd3ee","#fdf0d3"],h:["#bccaa4","#98ae7c","#728c5a"],win:"#8fb4d4",sy:120},
+ sunset:{sky:["#f1946b","#ffe2ae"],h:["#b88c9c","#8d6b88","#5f4b6d"],win:"#ffd27a",sy:215},
+ night:{sky:["#0b1131","#44366d"],h:["#29335c","#1e284a","#151d38"],win:"#ffd77a",night:1,sy:90}};
+const tree=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-2" y="0" width="4" height="22" fill="#5a4630"/><ellipse cx="0" cy="-30" rx="13" ry="46" fill="#2f4a32"/></g>`;
+function land(k,o={}){
+ const p=PAL[k],id="s"+gid++,n=p.night,stars=n?[[80,60],[170,110],[260,40],[340,95],[430,50],[520,130],[690,60],[740,140],[60,150],[610,30]].map(s=>`<circle cx="${s[0]}" cy="${s[1]}" r="1.8" fill="#fff"/>`).join(""):"";
+ const sun=n?`<circle cx="560" cy="${p.sy}" r="60" fill="#f6f1d8" opacity=".14"/><circle cx="560" cy="${p.sy}" r="27" fill="#f6f1d8"/>`:`<circle cx="560" cy="${p.sy}" r="95" fill="#ffe9a8" opacity=".3"/><circle class="sun" cx="560" cy="${p.sy}" r="46" fill="#ffe9a8"/>`;
+ const cloud=n?"":`<g data-p=".12"><g class="cl" fill="#fff" opacity=".85"><ellipse cx="170" cy="95" rx="62" ry="15"/><ellipse cx="210" cy="82" rx="40" ry="14"/><ellipse cx="660" cy="170" rx="55" ry="12"/></g></g>`;
+ const pool=o.pool?`<g transform="translate(40 440)"><rect width="270" height="86" rx="20" fill="#e9e4d8"/><rect x="10" y="10" width="250" height="66" rx="14" fill="#5ec1dc"/><path d="M34 34h62M130 52h96M170 30h56" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/></g><rect x="330" y="470" width="58" height="16" rx="6" fill="#fff"/><rect x="400" y="480" width="58" height="16" rx="6" fill="#fff"/>`:"";
+ const glow=n?"#ffd77a":p.win;
+ const house=`<g transform="translate(300 262)"><rect x="0" y="40" width="190" height="88" fill="#e8dcc5"/><rect x="150" y="62" width="76" height="66" fill="#efe4cf"/><path d="M-12 44L95-6 202 44Z" fill="#c8693f"/><path d="M142 66L188 38 234 66Z" fill="#b95d38"/><rect x="150" y="6" width="14" height="26" fill="#d6c8ac"/>${[22,128].map(x=>`<rect x="${x-7}" y="62" width="7" height="34" fill="#7d62b0"/><rect x="${x}" y="62" width="26" height="34" fill="${glow}"/><rect x="${x+26}" y="62" width="7" height="34" fill="#7d62b0"/>`).join("")}<path d="M80 128V96a15 15 0 0130 0v32Z" fill="#7a5436"/><rect x="170" y="84" width="26" height="30" fill="${glow}"/></g>`;
+ const lav=n?"#4b4380":"#8b6bb8";
+ return `<svg viewBox="${o.vb||"0 0 800 560"}" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.sky[0]}"/><stop offset="1" stop-color="${p.sky[1]}"/></linearGradient></defs>
+ <rect width="800" height="560" fill="url(#${id})"/>${stars}<g data-p=".3">${sun}</g>${cloud}
+ <g data-p=".08"><path d="M0 290Q120 220 260 270T520 255T800 280V600H0Z" fill="${p.h[0]}"/></g>
+ <path d="M0 340Q220 270 430 330T800 315V600H0Z" fill="${p.h[1]}"/>${tree(250,330,1)}${tree(560,338,.9)}${tree(610,334,1.1)}${house}
+ <path d="M0 400Q260 350 520 395T800 385V600H0Z" fill="${p.h[2]}"/>
+ <g fill="none" stroke="${lav}" stroke-width="10" stroke-linecap="round"><path d="M-10 470Q400 430 810 468"/><path d="M-10 506Q400 464 810 503"/><path d="M-10 542Q400 498 810 539"/></g>
+ <g fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-dasharray="2 16" stroke-linecap="round"><path d="M-10 466Q400 426 810 464"/><path d="M-10 502Q400 460 810 499"/></g>${pool}</svg>`;
+}
+function room(o){
+ const id="w"+gid++,bed=(x,w)=>`<rect x="${x+8}" y="150" width="${w-16}" height="120" rx="14" fill="#8a6a49"/><rect x="${x}" y="250" width="${w}" height="92" rx="12" fill="#fff"/><rect x="${x}" y="288" width="${w}" height="58" rx="10" fill="${o.acc}"/><rect x="${x+w*.1}" y="232" width="${w*.36}" height="38" rx="14" fill="#f4efe6"/><rect x="${x+w*.54}" y="232" width="${w*.36}" height="38" rx="14" fill="#f4efe6"/>`;
+ const extra=o.extra?`<g transform="translate(20 270)"><rect width="70" height="60" rx="14" fill="${o.acc}"/><rect x="-10" y="20" width="22" height="46" rx="8" fill="${o.acc}"/><rect x="68" y="20" width="22" height="46" rx="8" fill="${o.acc}"/></g><rect x="540" y="330" width="26" height="40" fill="#8a6a49"/><ellipse cx="553" cy="318" rx="30" ry="20" fill="#4e7a45"/><ellipse cx="540" cy="296" rx="16" ry="24" fill="#5f9055"/>`:"";
+ return `<svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d8f0"/><stop offset="1" stop-color="#fdf0d3"/></linearGradient></defs>
+ <rect width="600" height="450" fill="${o.wall}"/><rect y="330" width="600" height="120" fill="${o.floor}"/><rect y="326" width="600" height="8" fill="#0001"/>
+ <rect x="410" y="62" width="150" height="180" fill="url(#${id})" stroke="#f7f2e8" stroke-width="9"/><path d="M410 200Q470 160 560 190V242H410Z" fill="#98ae7c"/><circle cx="520" cy="110" r="16" fill="#ffe9a8"/><path d="M485 62V242M410 152H560" stroke="#f7f2e8" stroke-width="6"/>
+ <rect x="396" y="56" width="34" height="196" rx="8" fill="${o.acc}" opacity=".55"/><rect x="540" y="56" width="34" height="196" rx="8" fill="${o.acc}" opacity=".55"/>
+ <ellipse cx="220" cy="398" rx="190" ry="24" fill="${o.acc}" opacity=".3"/>${o.beds===2?bed(40,140)+bed(200,140):bed(50,290)}
+ <rect x="${o.beds===2?360:352}" y="276" width="46" height="62" fill="#8a6a49"/><path d="M364 276l8-38h16l8 38z" fill="#ffe6a8"/>
+ <rect x="${o.beds===2?150:140}" y="78" width="96" height="58" fill="#fff" stroke="#8a6a49" stroke-width="5"/><path d="M${o.beds===2?155:145} 130l24-26 18 16 18-22 24 32z" fill="#98ae7c"/>${extra}</svg>`;
+}
+function table(){
+ const id="t"+gid++;
+ return `<svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice"><defs><pattern id="${id}" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#fff"/><rect width="20" height="40" fill="#cdbbe8" opacity=".55"/><rect width="40" height="20" fill="#cdbbe8" opacity=".55"/></pattern></defs>
+ <rect width="600" height="450" fill="#f0e4cf"/><rect x="40" y="40" width="190" height="150" fill="#bfe0f2" stroke="#fff" stroke-width="9"/><path d="M40 150Q120 110 230 140V190H40Z" fill="#98ae7c"/>
+ <rect y="230" width="600" height="220" fill="url(#${id})"/><rect y="226" width="600" height="8" fill="#0001"/>
+ <g stroke="#5f9055" stroke-width="4" fill="none"><path d="M480 230V140M500 230V120M520 230V150"/></g><g fill="#8b6bb8"><circle cx="480" cy="136" r="12"/><circle cx="500" cy="116" r="12"/><circle cx="520" cy="146" r="12"/></g><rect x="466" y="214" width="68" height="40" rx="10" fill="#e9e4d8"/>
+ <circle cx="190" cy="340" r="82" fill="#fff" stroke="#e6ddd0" stroke-width="5"/><path d="M130 335Q190 290 250 335Q220 350 190 350T130 335Z" fill="#d99b4a"/><circle cx="190" cy="340" r="52" fill="none" stroke="#efe6d8" stroke-width="3"/>
+ <ellipse cx="350" cy="366" rx="48" ry="16" fill="#fff" stroke="#e6ddd0" stroke-width="4"/><path d="M310 340h80v18a40 28 0 01-80 0Z" fill="#fff" stroke="#e6ddd0" stroke-width="4"/><path d="M322 352h56" stroke="#7a5436" stroke-width="10" stroke-linecap="round"/>
+ <g transform="translate(410 300)"><rect width="30" height="42" rx="6" fill="#c8693f"/><rect y="-8" width="30" height="10" rx="3" fill="#fff"/></g><g transform="translate(450 310)"><rect width="30" height="42" rx="6" fill="#7d62b0"/><rect y="-8" width="30" height="10" rx="3" fill="#fff"/></g>
+ <ellipse cx="90" cy="400" rx="46" ry="24" fill="#c98f4a"/><ellipse cx="100" cy="392" rx="30" ry="14" fill="#dfab67"/></svg>`;
+}
+const ART={
+ hero:()=>land("day",{pool:1}),
+ r1:()=>room({wall:"#efe6f5",floor:"#c9b99f",acc:"#8b72b8",beds:1}),
+ r2:()=>room({wall:"#e8eedd",floor:"#c2b08d",acc:"#6f8a58",beds:2}),
+ r3:()=>room({wall:"#f1e8da",floor:"#b9a384",acc:"#c8964b",beds:1,extra:1}),
+ g1:()=>land("day"),g2:()=>land("day",{pool:1,vb:"0 330 520 230"}),g3:()=>table(),
+ g4:()=>land("sunset",{pool:1}),g5:()=>land("night"),g6:()=>room({wall:"#efe6f5",floor:"#c9b99f",acc:"#8b72b8",beds:1})
+};
+/* ===== rendu ===== */
+document.getElementById("heroart").innerHTML=ART.hero()+`<img src="photos/hero.jpg" alt="Maison Lavandine" onerror="this.remove()">`;
+document.querySelectorAll("[data-art]").forEach(e=>e.insertAdjacentHTML("afterbegin",ART[e.dataset.art]()+`<img src="photos/${e.dataset.art}.jpg" alt="${e.textContent.trim()}" loading="lazy" onerror="this.remove()">`));
+const $=id=>document.getElementById(id);
+$("rooms").innerHTML=ROOMS.map((r,i)=>`<article class="room rv" style="--d:${i*110}ms"><div class="art" data-r="${i}">${ART[r.art]()}<img src="photos/room${i+1}.jpg" alt="${r.n}" loading="lazy" onerror="this.remove()"></div><div class="rb"><h3>${r.n}</h3><p>${r.d}</p><div class="am">${r.a.map(x=>`<span>${x}</span>`).join("")}</div><div class="rf"><span><b>${r.p} DT</b> <small>/ nuit</small></span><a class="btn sm" href="#reserver" data-pick="${i}">Réserver</a></div></div></article>`).join("");
+$("rm").innerHTML=ROOMS.map((r,i)=>`<option value="${i}">${r.n} · ${r.p} DT</option>`).join("");
+document.querySelectorAll("[data-pick]").forEach(a=>a.onclick=()=>{$("rm").value=a.dataset.pick;est()});
+$("waBtn").href="https://wa.me/"+PHONE;
+$("demo").hidden=!DEMO;$("demo").href="https://wa.me/"+DEV_PHONE+"?text="+encodeURIComponent("Salam, j'ai vu l'exemple de maison d'hôtes et je voudrais un site pour mon établissement.");
+/* ===== réservation ===== */
+const iso=d=>d.toISOString().slice(0,10),today=new Date();
+$("din").min=iso(today);$("dout").min=iso(today);
+const fmt=s=>new Date(s+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
+function est(){
+ $("err").textContent="";$("ok").classList.remove("on");
+ const a=$("din").value,b=$("dout").value,r=ROOMS[+$("rm").value];
+ if(a)$("dout").min=a;
+ if(!a||!b){$("est").classList.remove("on");return null}
+ const nights=Math.round((new Date(b)-new Date(a))/864e5);
+ if(nights<1){$("est").classList.remove("on");$("err").textContent="Le départ doit être après l'arrivée.";return null}
+ const total=nights*r.p+CLEAN;
+ $("estt").textContent=`${nights} nuit${nights>1?"s":""} × ${r.p} DT + ménage ${CLEAN} DT`;$("estp").textContent=total.toLocaleString("fr-FR")+" DT";$("est").classList.add("on");
+ return{nights,total,a,b,r};
+}
+["din","dout","rm","gst"].forEach(i=>$(i).addEventListener("change",est));
+$("bk").addEventListener("submit",e=>{
+ e.preventDefault();const x=est();
+ if(!x){if(!$("err").textContent)$("err").textContent="Choisissez vos dates d'arrivée et de départ.";return}
+ const m=`Bonjour, je souhaite réserver la ${x.r.n} du ${fmt(x.a)} au ${fmt(x.b)} (${x.nights} nuits) pour ${$("gst").value} voyageur(s). Total estimé : ${x.total} DT.`;
+ $("ok").classList.add("on");window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(m),"_blank","noopener");
+});
+/* ===== animations ===== */
+const hd=$("hd"),pz=[...document.querySelectorAll("#heroart [data-p]")];
+addEventListener("scroll",()=>{const y=Math.min(scrollY,800);pz.forEach(e=>e.style.transform=`translateY(${y*e.dataset.p}px)`);hd.classList.toggle("sc",scrollY>50)},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("on");io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+</script>
+<a id="pb" href="../../" style="position:fixed;bottom:14px;inset-inline-start:14px;z-index:60;background:#0b1d33;color:#fff;padding:9px 16px;border-radius:99px;font:600 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px #0004">&larr; Portfolio</a><script>if(self!==top)["pb","dev","demo"].forEach(function(i){var e=document.getElementById(i);if(e)e.remove()})</script>
+</body>
+</html>
