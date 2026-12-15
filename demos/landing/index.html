@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yasmine Store – Vêtements à Tunis</title>
+<meta name="description" content="Boutique de vêtements en ligne en Tunisie. Commandez en un clic sur WhatsApp. Livraison partout en Tunisie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfaf7;--ink:#10213a;--mut:#5b6678;--blue:#1f4fd8;--jas:#f2c14e;--card:#fff;--line:#e3e6ec}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1626;--ink:#f1f3f8;--mut:#9aa6bb;--blue:#6b8cff;--card:#16213a;--line:#26334f}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+[dir=rtl] body{font-family:'Cairo',system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--jas);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font-weight:800;font-size:1.2rem;text-decoration:none}
+.lang{border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:6px 14px;font:inherit;cursor:pointer}
+.hero{padding:44px 0 36px;display:grid;gap:26px}
+.hero h1{font-size:clamp(2.2rem,8vw,4.2rem);line-height:1.02;font-weight:800;letter-spacing:-.03em;max-width:12ch}
+.hero p{color:var(--mut);max-width:44ch;font-size:1.05rem}
+.btn{display:inline-flex;align-items:center;gap:8px;background:#1ea952;color:#fff;font-weight:700;text-decoration:none;border:0;border-radius:12px;padding:13px 20px;font:inherit;font-weight:700;cursor:pointer}
+.btn.alt{background:var(--blue)}
+.hero-art{height:230px;border-radius:22px;background:
+ radial-gradient(circle at 78% 30%,var(--jas) 0 52px,transparent 53px),
+ linear-gradient(135deg,var(--blue),#0f2a78);display:flex;align-items:flex-end;padding:18px;color:#fff;font-weight:600}
+.perks{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 30px}
+.perks span{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;font-size:.92rem}
+h2{font-size:1.6rem;letter-spacing:-.02em;margin-bottom:16px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:8px}
+.filters button{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 16px;font:inherit;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:4/5;display:grid;place-items:center;font-size:3rem}
+.info{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.info h3{font-size:1rem;font-weight:600}
+.price{font-weight:800;color:var(--blue)}
+.size{width:100%;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.info .btn{margin-top:auto;justify-content:center;padding:10px;font-size:.92rem}
+.steps{display:grid;gap:12px;margin:50px 0}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps div{border-inline-start:4px solid var(--jas);padding:4px 14px}
+.steps b{display:block;font-size:1.05rem}
+.steps span{color:var(--mut)}
+.contact{background:var(--blue);color:#fff;border-radius:22px;padding:30px 22px;margin-bottom:34px;display:grid;gap:14px}
+.contact h2{margin:0}
+.contact .btn{background:#fff;color:#0f2a78;justify-self:start}
+footer{border-top:1px solid var(--line);padding:20px 0 90px;color:var(--mut);font-size:.9rem}
+.float{position:fixed;bottom:16px;inset-inline-end:16px;z-index:6;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#">Yasmine Store</a><button class="lang" id="lang" aria-label="Changer de langue">العربية</button></div></header>
+
+<main class="wrap">
+ <section class="hero">
+  <h1 data-t="h1">Votre style, livré chez vous.</h1>
+  <p data-t="sub">Nouvelle collection de Tunis. Choisissez, envoyez-nous un message, on s'occupe du reste.</p>
+  <div><a class="btn" id="heroWa" href="#"><span data-t="cta">Commander sur WhatsApp</span></a></div>
+  <div class="hero-art" role="img" aria-label="Collection"><span data-t="art">Collection hiver 2026</span></div>
+ </section>
+
+ <div class="perks"><span data-t="p1">Livraison partout en Tunisie</span><span data-t="p2">Paiement à la livraison</span><span data-t="p3">Échange sous 3 jours</span></div>
+
+ <section id="shop">
+  <h2 data-t="shop">Nos produits</h2>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+ </section>
+
+ <section class="steps" aria-label="Comment commander">
+  <div><b data-t="s1">Choisissez</b><span data-t="s1d">Sélectionnez l'article et la taille.</span></div>
+  <div><b data-t="s2">Envoyez</b><span data-t="s2d">Le message WhatsApp est déjà rédigé pour vous.</span></div>
+  <div><b data-t="s3">Recevez</b><span data-t="s3d">Livraison en 24 à 72 h, vous payez à la réception.</span></div>
+ </section>
+
+ <section class="contact">
+  <h2 data-t="ct">Une question ? Écrivez-nous.</h2>
+  <p data-t="ctd">Réponse rapide, tous les jours de 9h à 21h.</p>
+  <a class="btn" id="ctWa" href="#" data-t="ctb">Ouvrir WhatsApp</a>
+  <a href="https://instagram.com/yourshop" rel="noopener" data-t="ig">Suivez-nous sur Instagram</a>
+ </section>
+</main>
+
+<footer><div class="wrap">© 2026 Yasmine Store · Tunis</div></footer>
+<a class="btn float" id="floatWa" href="#" aria-label="WhatsApp">WhatsApp</a>
+
+<script>
+/* ===== CONFIG: change these per client ===== */
+const PHONE = "21612345678";          // 216 + 8 digits, no + or spaces
+const CURRENCY = "TND";
+const PRODUCTS = [
+ {id:1, n:{fr:"Robe fleurie", ar:"فستان مزهر"}, p:89, c:"robes", e:"👗", bg:"#f7d6dc"},
+ {id:2, n:{fr:"Robe de soirée", ar:"فستان سهرة"}, p:159, c:"robes", e:"👗", bg:"#d9d3f5"},
+ {id:3, n:{fr:"Jebba moderne", ar:"جبة عصرية"}, p:129, c:"robes", e:"🥻", bg:"#cfe8dc"},
+ {id:4, n:{fr:"Hoodie oversize", ar:"هودي واسع"}, p:79, c:"streetwear", e:"🧥", bg:"#d2def8"},
+ {id:5, n:{fr:"Jean mom", ar:"جينز مام"}, p:95, c:"streetwear", e:"👖", bg:"#c3d3ee"},
+ {id:6, n:{fr:"T-shirt basic", ar:"تي شيرت بيزك"}, p:35, c:"streetwear", e:"👕", bg:"#f9ecc2"},
+ {id:7, n:{fr:"Sac bandoulière", ar:"حقيبة يد"}, p:69, c:"accessoires", e:"👜", bg:"#f5dcc6"},
+ {id:8, n:{fr:"Lunettes soleil", ar:"نظارات شمسية"}, p:39, c:"accessoires", e:"🕶️", bg:"#e3e6ec"}
+];
+const SIZES = ["S","M","L","XL"];
+const CATS = {all:{fr:"Tout",ar:"الكل"}, robes:{fr:"Robes",ar:"فساتين"}, streetwear:{fr:"Streetwear",ar:"ستريت وير"}, accessoires:{fr:"Accessoires",ar:"اكسسوارات"}};
+const T = {
+ fr:{h1:"Votre style, livré chez vous.",sub:"Nouvelle collection de Tunis. Choisissez, envoyez-nous un message, on s'occupe du reste.",cta:"Commander sur WhatsApp",art:"Collection hiver 2026",p1:"Livraison partout en Tunisie",p2:"Paiement à la livraison",p3:"Échange sous 3 jours",shop:"Nos produits",s1:"Choisissez",s1d:"Sélectionnez l'article et la taille.",s2:"Envoyez",s2d:"Le message WhatsApp est déjà rédigé pour vous.",s3:"Recevez",s3d:"Livraison en 24 à 72 h, vous payez à la réception.",ct:"Une question ? Écrivez-nous.",ctd:"Réponse rapide, tous les jours de 9h à 21h.",ctb:"Ouvrir WhatsApp",ig:"Suivez-nous sur Instagram",order:"Commander",size:"Taille",hello:"Bonjour, je veux commander",hi:"Bonjour, j'ai une question sur vos produits.",btn:"العربية"},
+ ar:{h1:"ستايلك يوصلك لحد الدار.",sub:"كوليكسيون جديد من تونس. اختار، ابعثلنا ميساج، والباقي علينا.",cta:"اطلب على واتساب",art:"كوليكسيون الشتاء 2026",p1:"توصيل لكامل تونس",p2:"الدفع عند الاستلام",p3:"تبديل في 3 أيام",shop:"منتجاتنا",s1:"اختار",s1d:"اختار القطعة والمقاس.",s2:"ابعث",s2d:"رسالة واتساب جاهزة من قبل.",s3:"استلم",s3d:"توصيل في 24 حتى 72 ساعة، تخلص كي تستلم.",ct:"عندك سؤال؟ اكتبلنا.",ctd:"نجاوبوك بسرعة، كل يوم من 9 صباحا حتى 9 ليلا.",ctb:"افتح واتساب",ig:"تابعنا على انستغرام",order:"اطلب",size:"المقاس",hello:"عسلامة، نحب نطلب",hi:"عسلامة، عندي سؤال على المنتجات متاعكم.",btn:"Français"}
+};
+let lang="fr", cat="all";
+const wa = txt => `https://wa.me/${PHONE}?text=${encodeURIComponent(txt)}`;
+
+function render(){
+ const t=T[lang];
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t[el.dataset.t]);
+ document.getElementById("lang").textContent=t.btn;
+ ["heroWa","ctWa","floatWa"].forEach(id=>document.getElementById(id).href=wa(t.hi));
+ const f=document.getElementById("filters");
+ f.innerHTML="";
+ Object.keys(CATS).forEach(k=>{
+  const b=document.createElement("button");
+  b.textContent=CATS[k][lang];
+  b.setAttribute("aria-pressed",k===cat);
+  b.onclick=()=>{cat=k;render()};
+  f.appendChild(b);
+ });
+ const g=document.getElementById("grid");
+ g.innerHTML="";
+ PRODUCTS.filter(p=>cat==="all"||p.c===cat).forEach(p=>{
+  const el=document.createElement("article");
+  el.className="card";
+  el.innerHTML=`<div class="ph" style="background:${p.bg}" aria-hidden="true">${p.e}</div>
+  <div class="info"><h3>${p.n[lang]}</h3><div class="price">${p.p} ${CURRENCY}</div>
+  <select class="size" aria-label="${t.size}">${SIZES.map(s=>`<option>${s}</option>`).join("")}</select>
+  <a class="btn" href="#">${t.order}</a></div>`;
+  const sel=el.querySelector("select"), a=el.querySelector("a");
+  const upd=()=>{a.href=wa(`${t.hello}: ${p.n[lang]} (${t.size} ${sel.value}) - ${p.p} ${CURRENCY}`)};
+  sel.onchange=upd; upd();
+  g.appendChild(el);
+ });
+}
+document.getElementById("lang").onclick=()=>{lang=lang==="fr"?"ar":"fr";render()};
+render();
+</script>
+<a id="pb" href="../../" style="position:fixed;bottom:14px;inset-inline-start:14px;z-index:60;background:#0b1d33;color:#fff;padding:9px 16px;border-radius:99px;font:600 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px #0004">&larr; Portfolio</a><script>if(self!==top)document.getElementById("pb").remove()</script>
+</body>
+</html>
