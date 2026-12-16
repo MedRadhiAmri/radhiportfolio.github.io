@@ -136,7 +136,7 @@ footer{background:#1c2217;color:#aeb5a2;padding:30px 0 90px;font-size:.88rem;tex
 </div></section>
 
 <section id="galerie"><div class="wrap">
- <div class="sh rv"><h2>La maison en images</h2><p>Images d'exemple générées par IA, non réelles.</p></div>
+ <div class="sh rv"><h2>La maison en images</h2><p>Images d'exemple, non réelles.</p></div>
  <div class="gal">
   <div class="tile w t rv" data-art="g1"><i>La façade au soleil</i></div>
   <div class="tile rv" data-art="g2" style="--d:80ms"><i>La piscine</i></div>
@@ -150,9 +150,9 @@ footer{background:#1c2217;color:#aeb5a2;padding:30px 0 90px;font-size:.88rem;tex
 <section id="avis" style="background:#f1ede3"><div class="wrap">
  <div class="sh rv"><h2>Ils ont séjourné ici</h2></div>
  <div class="revs">
-  <div class="rev rv"><span>★★★★★</span><q>Le silence, la lumière et ce petit-déjeuner… on a prolongé d'une nuit.</q><b>Claire · Lyon</b></div>
-  <div class="rev rv" style="--d:100ms"><span>★★★★★</span><q>Un accueil chaleureux et des conseils de balades que l'on n'aurait jamais trouvés seuls.</q><b>Thomas · Bruxelles</b></div>
-  <div class="rev rv" style="--d:200ms"><span>★★★★★</span><q>La suite avec sa terrasse est un vrai coup de cœur. Nous reviendrons.</q><b>Elena · Madrid</b></div>
+  <div class="rev rv"><span>★★★★★</span><q>Le silence, la lumière et ce petit-déjeuner… on a prolongé d'une nuit.</q><b>Claire · Lyon (avis d'exemple)</b></div>
+  <div class="rev rv" style="--d:100ms"><span>★★★★★</span><q>Un accueil chaleureux et des conseils de balades que l'on n'aurait jamais trouvés seuls.</q><b>Thomas · Bruxelles (avis d'exemple)</b></div>
+  <div class="rev rv" style="--d:200ms"><span>★★★★★</span><q>La suite avec sa terrasse est un vrai coup de cœur. Nous reviendrons.</q><b>Elena · Madrid (avis d'exemple)</b></div>
  </div>
 </div></section>
 
@@ -169,11 +169,11 @@ footer{background:#1c2217;color:#aeb5a2;padding:30px 0 90px;font-size:.88rem;tex
  <dl class="rv" style="--d:100ms"><div><dt>Adresse</dt><dd>Chemin des Lavandes · Luberon, Provence</dd></div><div><dt>Téléphone</dt><dd>+33 6 00 00 00 00</dd></div><div><dt>Email</dt><dd>bonjour@maison-lavandine.example</dd></div><a class="btn" id="waBtn" target="_blank" rel="noopener" style="justify-self:start">Écrire sur WhatsApp</a></dl>
 </div></section>
 
-<footer><div class="wrap">Maison Lavandine est un établissement fictif créé comme exemple de site. Images d'exemple générées par IA, non réelles. © 2026</div></footer>
+<footer><div class="wrap">Maison Lavandine est un établissement fictif créé comme exemple de site. Images d'exemple, non réelles. © 2026</div></footer>
 <a class="btn demo" id="demo" target="_blank" rel="noopener">Je veux le même site</a>
 
 <script>
-/* ===== A MODIFIER ===== */
+/* Configuration */
 const PHONE="33600000000";      // numéro WhatsApp de la maison d'hôtes
 const DEV_PHONE="21698000000";  // TON numéro (bouton "Je veux le même site")
 const DEMO=true;                // false pour un vrai client
@@ -183,7 +183,7 @@ const ROOMS=[
  {n:"Chambre Olivier",p:230,d:"Deux lits jumeaux, parquet ancien, vue sur le verger.",a:["2 à 3 pers.","Baignoire","Bureau"],art:"r2"},
  {n:"Suite Cyprès",p:320,d:"Grande suite avec salon et terrasse privée.",a:["2 à 4 pers.","Terrasse","Petit salon"],art:"r3"}
 ];
-/* ===== illustrations générées en code (aucune photo réelle) ===== */
+/* Illustrations */
 let gid=0;
 const PAL={day:{sky:["#9fd3ee","#fdf0d3"],h:["#bccaa4","#98ae7c","#728c5a"],win:"#8fb4d4",sy:120},
  sunset:{sky:["#f1946b","#ffe2ae"],h:["#b88c9c","#8d6b88","#5f4b6d"],win:"#ffd27a",sy:215},
@@ -236,10 +236,14 @@ const ART={
  g4:()=>land("sunset",{pool:1}),g5:()=>land("night"),g6:()=>room({wall:"#efe6f5",floor:"#c9b99f",acc:"#8b72b8",beds:1})
 };
 /* ===== rendu ===== */
-document.getElementById("heroart").innerHTML=ART.hero()+`<img src="photos/hero.jpg" alt="Maison Lavandine" onerror="this.remove()">`;
-document.querySelectorAll("[data-art]").forEach(e=>e.insertAdjacentHTML("afterbegin",ART[e.dataset.art]()+`<img src="photos/${e.dataset.art}.jpg" alt="${e.textContent.trim()}" loading="lazy" onerror="this.remove()">`));
+/* les photos peuvent être en .jpg, .jpeg, .png ou .webp : la page essaie chaque format */
+const EXT=["jpg","jpeg","png","webp"];
+function nx(el){const i=+el.dataset.i+1;if(i<EXT.length){el.dataset.i=i;el.src="photos/"+el.dataset.n+"."+EXT[i]}else el.remove()}
+const ph=(n,alt,lazy)=>`<img src="photos/${n}.jpg" data-n="${n}" data-i="0" alt="${alt}"${lazy?' loading="lazy"':""} onerror="nx(this)">`;
+document.getElementById("heroart").innerHTML=ART.hero()+ph("hero","Maison Lavandine");
+document.querySelectorAll("[data-art]").forEach(e=>e.insertAdjacentHTML("afterbegin",ART[e.dataset.art]()+ph(e.dataset.art,e.textContent.trim(),1)));
 const $=id=>document.getElementById(id);
-$("rooms").innerHTML=ROOMS.map((r,i)=>`<article class="room rv" style="--d:${i*110}ms"><div class="art" data-r="${i}">${ART[r.art]()}<img src="photos/room${i+1}.jpg" alt="${r.n}" loading="lazy" onerror="this.remove()"></div><div class="rb"><h3>${r.n}</h3><p>${r.d}</p><div class="am">${r.a.map(x=>`<span>${x}</span>`).join("")}</div><div class="rf"><span><b>${r.p} DT</b> <small>/ nuit</small></span><a class="btn sm" href="#reserver" data-pick="${i}">Réserver</a></div></div></article>`).join("");
+$("rooms").innerHTML=ROOMS.map((r,i)=>`<article class="room rv" style="--d:${i*110}ms"><div class="art" data-r="${i}">${ART[r.art]()}${ph("room"+(i+1),r.n,1)}</div><div class="rb"><h3>${r.n}</h3><p>${r.d}</p><div class="am">${r.a.map(x=>`<span>${x}</span>`).join("")}</div><div class="rf"><span><b>${r.p} DT</b> <small>/ nuit</small></span><a class="btn sm" href="#reserver" data-pick="${i}">Réserver</a></div></div></article>`).join("");
 $("rm").innerHTML=ROOMS.map((r,i)=>`<option value="${i}">${r.n} · ${r.p} DT</option>`).join("");
 document.querySelectorAll("[data-pick]").forEach(a=>a.onclick=()=>{$("rm").value=a.dataset.pick;est()});
 $("waBtn").href="https://wa.me/"+PHONE;

@@ -81,12 +81,17 @@ footer{padding:34px 0 50px;color:var(--mut);font-size:.9rem;text-align:center}
 .wa{position:fixed;bottom:16px;inset-inline-end:16px;z-index:30;box-shadow:0 10px 28px #ff5a1f66;animation:pl 2.8s infinite}
 @keyframes pl{50%{box-shadow:0 10px 38px #ff5a1fa8}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.about{display:grid;gap:26px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px}
+@media(min-width:760px){.about{grid-template-columns:170px 1fr;padding:36px}}
+.av{position:relative;width:140px;height:140px;border-radius:50%;background:linear-gradient(135deg,var(--acc),#ffb38f);display:grid;place-items:center;color:#fff;font:800 3.4rem 'Bricolage Grotesque',sans-serif;overflow:hidden}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.about h2{font-size:2rem;font-weight:800;margin-bottom:8px}.about p{color:var(--mut)}.about .tags{margin-bottom:0}
 </style>
 </head>
 <body>
 <header id="hd"><div class="wrap nav">
  <a class="logo" href="#"><span data-name>Ton Nom</span><i>.</i></a>
- <nav><a href="#projets" data-t="n1"></a><a href="#services" data-t="n2"></a><a href="#tarifs" data-t="n3"></a><a href="#contact" data-t="n4"></a></nav>
+ <nav><a href="#projets" data-t="n1"></a><a href="#apropos" data-t="n5"></a><a href="#services" data-t="n2"></a><a href="#tarifs" data-t="n3"></a><a href="#contact" data-t="n4"></a></nav>
  <button class="lg" id="lg">العربية</button>
  <a class="btn acc sm" data-wa data-t="cta"></a>
 </div></header>
@@ -136,6 +141,13 @@ footer{padding:34px 0 50px;color:var(--mut);font-size:.9rem;text-align:center}
  </article>
 </section>
 
+<section class="wrap" id="apropos">
+ <div class="about rv">
+  <div class="av"><span data-initial>T</span><img src="photo.jpg" alt="" onerror="this.remove()"></div>
+  <div><h2 data-t="ab_h"></h2><p data-t="ab_p"></p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>Java</span></div></div>
+ </div>
+</section>
+
 <section class="wrap" id="services">
  <div class="sh rv"><h2 data-t="sv"></h2></div>
  <div class="grid3">
@@ -173,10 +185,10 @@ footer{padding:34px 0 50px;color:var(--mut);font-size:.9rem;text-align:center}
 <a class="btn acc wa" data-wa data-t="cta"></a>
 
 <script>
-/* ===== A MODIFIER : tes informations ===== */
+/* Configuration */
 const ME={name:"Ton Nom",wa:"21698000000",ig:"https://instagram.com/tonpseudo",mail:"contact@tonsite.com"};
 const T={
-fr:{n1:"Projets",n2:"Services",n3:"Tarifs",n4:"Contact",cta:"Discuter sur WhatsApp",eb:"Création de sites web · Tunisie",
+fr:{n1:"Projets",n2:"Services",n3:"Tarifs",n4:"Contact",n5:"À propos",cta:"Discuter sur WhatsApp",eb:"Création de sites web · Tunisie",
  h1:"Votre boutique Instagram mérite <em>son propre site</em>.",lead:"Je transforme votre compte Instagram en vraie boutique en ligne : catalogue, panier, commande par WhatsApp et gestion du stock. Testez mes démos ci-dessous, comme un vrai client.",see:"Voir les démos",
  p1:"Pensé pour le mobile",p2:"Français + Arabe",p3:"Commande WhatsApp",p4:"Paiement à la livraison",
  pj:"Trois démos à tester",pjd:"Ce ne sont pas des images : cliquez, créez un compte, réservez, commandez.",open:"Ouvrir la démo →",try:"Tester la démo",adm:"Voir l'espace admin",
@@ -184,19 +196,20 @@ fr:{n1:"Projets",n2:"Services",n3:"Tarifs",n4:"Contact",cta:"Discuter sur WhatsA
  b1:"Catalogue, recherche, filtres et fiches produit avec plusieurs photos",b2:"Panier, code promo, soldes par produit ou par catégorie",b3:"Compte client, suivi de commande, livraison par produit",b4:"Espace admin : stock, retours, catégories et bilan de chaque commande",
  b_n:"Admin de la démo : adminproto / adminproto1. Les données restent dans votre navigateur.",
  l_h:"Garage : rendez-vous en ligne + espace garagiste",l_p:"Pour un garage ou un atelier : les clients réservent en ligne, suivent leur rendez-vous et retrouvent le carnet d'entretien de leur véhicule.",l1:"Réservation avec véhicule, motif, date et créneau",l2:"Suivi du statut : en attente, confirmé, en cours, terminé",l3:"Espace garagiste : rendez-vous, travaux, kilométrage et montants en DT",
- m_h:"Maison d'hôtes : site vitrine + réservation",m_p:"Une page élégante pour une maison d'hôtes ou un petit hôtel : chambres, galerie, avis et demande de réservation.",m1:"Chambres avec tarifs en DT et calcul automatique du séjour",m2:"Demande de réservation envoyée sur WhatsApp, dates déjà remplies",m3:"Galerie, avis et questions fréquentes",m_n:"Établissement fictif : images d'exemple générées, non réelles.",
+ m_h:"Maison d'hôtes : site vitrine + réservation",m_p:"Une page élégante pour une maison d'hôtes ou un petit hôtel : chambres, galerie, avis et demande de réservation.",m1:"Chambres avec tarifs en DT et calcul automatique du séjour",m2:"Demande de réservation envoyée sur WhatsApp, dates déjà remplies",m3:"Galerie, avis et questions fréquentes",m_n:"Établissement fictif : images d'exemple, non réelles.",
+ ab_h:"À propos",ab_p:"Je suis développeur web en Tunisie. Je crée des sites simples, rapides et faciles à gérer pour les boutiques, garages et petites structures, avec HTML, CSS, JavaScript et Python. Vous me parlez directement, du premier message jusqu'à la mise en ligne.",
  sv:"Ce que je fais pour vous",s1h:"Landing page",s1p:"Une page claire pour présenter vos produits et recevoir les commandes sur WhatsApp.",s2h:"Boutique complète",s2p:"Panier, comptes clients, stock, soldes et gestion des commandes dans un espace admin.",s3h:"Hébergement et suivi",s3p:"Je m'occupe de la mise en ligne, des mises à jour et du support.",
  tr:"Tarifs",trd:"Des prix clairs, adaptés à une petite boutique. Chaque projet est confirmé avant de commencer.",t1p:"Pour démarrer vite.",t1a:"1 page, mobile d'abord",t1b:"Bouton WhatsApp",t1c:"Mise en ligne incluse",
  devis:"Sur devis",t2p:"Pour vendre et gérer en autonomie.",t2a:"Panier, comptes, commandes",t2b:"Stock, soldes, livraison par produit",t2c:"Espace admin sécurisé",t2d:"Base de données réelle",
  mo:"TND / mois",t3p:"Pour être tranquille.",t3a:"Hébergement et sauvegardes",t3b:"Modifications et support",
  pr:"Comment on travaille",q1h:"On discute",q1p:"Vous m'écrivez sur WhatsApp et on définit ce dont votre boutique a besoin.",q2h:"Je prépare",q2p:"Je construis votre site avec vos produits, vos photos et vos couleurs.",q3h:"Vous validez",q3p:"Vous testez, je corrige jusqu'à ce que ça vous plaise.",q4h:"Mise en ligne",q4p:"Votre site est publié, et je reste disponible après.",
  ch:"Prêt à lancer votre site ?",cp:"Envoyez-moi le lien de votre compte Instagram, je vous réponds rapidement.",ft:"Sites web pour boutiques en Tunisie"},
-ar:{n1:"المشاريع",n2:"الخدمات",n3:"الأسعار",n4:"اتصل بنا",cta:"احكي معايا على واتساب",eb:"تصميم مواقع · تونس",
+ar:{n1:"المشاريع",n2:"الخدمات",n3:"الأسعار",n4:"اتصل بنا",n5:"من أنا",cta:"احكي معايا على واتساب",eb:"تصميم مواقع · تونس",
  h1:"حانوتك على انستغرام يستاهل <em>موقع خاص بيه</em>.",lead:"نحوّل صفحتك على انستغرام لحانوت اونلاين حقيقي: كتالوغ، سلة، طلب عبر واتساب وتسيير الستوك. جرّب الديمو متاعي كيما حريف حقيقي.",see:"شوف الديمو",
  p1:"مصمم للتليفون",p2:"فرنسية + عربية",p3:"طلب عبر واتساب",p4:"الدفع عند الاستلام",
  pj:"ثلاثة ديمو للتجربة",pjd:"موش صور: كليكي، زيد للسلة، اعمل حساب واطلب.",open:"افتح الديمو ←",try:"جرّب الديمو",adm:"شوف فضاء الإدارة",
  b_h:"حانوت اونلاين كامل",m_h:"دار ضيافة: موقع + طلب حجز",l_h:"كراج: مواعيد اونلاين + فضاء الميكانيسيان",
- sv:"شنوة نعمللك",s1h:"صفحة هبوط",s2h:"حانوت كامل",s3h:"استضافة ومتابعة",
+ ab_h:"من أنا",sv:"شنوة نعمللك",s1h:"صفحة هبوط",s2h:"حانوت كامل",s3h:"استضافة ومتابعة",
  tr:"الأسعار",devis:"حسب الطلب",mo:"دينار / شهر",pr:"كيفاش نخدمو",q1h:"نحكيو",q2h:"نحضّر",q3h:"تثبّت",q4h:"النشر",
  ch:"حاضر باش تطلق موقعك؟",cp:"ابعثلي رابط صفحتك على انستغرام وننجّم نجاوبك بسرعة.",ft:"مواقع لحوانت في تونس"}
 };
@@ -207,6 +220,7 @@ function render(){
  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  document.querySelectorAll("[data-t]").forEach(e=>e.innerHTML=t(e.dataset.t));
  document.querySelectorAll("[data-name]").forEach(e=>e.textContent=ME.name);
+ document.querySelectorAll("[data-initial]").forEach(e=>e.textContent=(ME.name||"T")[0].toUpperCase());
  document.querySelectorAll("[data-wa]").forEach(e=>{e.href="https://wa.me/"+ME.wa+"?text="+encodeURIComponent(msg);e.target="_blank";e.rel="noopener"});
  document.querySelectorAll("[data-ig]").forEach(e=>e.href=ME.ig);
  document.querySelectorAll("[data-mail]").forEach(e=>e.href="mailto:"+ME.mail);

@@ -179,7 +179,7 @@ textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radi
 <div id="toast" role="status"></div>
 
 <script>
-/* ===== CONFIG (change per client) ===== */
+/* Configuration */
 const PHONE="21612345678";      // shop WhatsApp
 const DEV_PHONE="21698000000";  // YOUR WhatsApp
 const CUR="DT",ADM_U="adminproto",ADM_P="adminproto1",SZ=["S","M","L","XL"];
@@ -266,12 +266,12 @@ R[""]=()=>`
  <div class="s" style="--i:3"><a class="btn" href="#/shop">${t("cta")} <span class="arw">→</span></a><a class="btn ghost" href="#/demo">${t("demo")}</a></div>
 </div>
 <div class="hv s" style="--i:2"><div class="ph big" data-l="B"><img src="photos/hero.jpg" alt="" onerror="this.remove()"></div>
- <div class="fb f1">★ 4.9 / 5<small>1 200+ clientes</small></div><div class="fb f2">24 – 72 h<small>${t("ship")}</small></div></div></section>
+ <div class="fb f1">${t("cod")}<small>Sans risque</small></div><div class="fb f2">24 – 72 h<small>${t("ship")}</small></div></div></section>
 <section class="wrap benefits rv"><div class="bn"><b>${t("ship")} 24–72 h</b><span class="mut">Partout en Tunisie</span></div><div class="bn"><b>${t("cod")}</b><span class="mut">Sans risque</span></div><div class="bn"><b>Échange sous 3 jours</b><span class="mut">Simple, sans prise de tête</span></div></section>
 <section class="wrap"><div class="cats">${cats.slice(0,3).map((c,i)=>{const pp=P.find(x=>x.c===c.id)||{a:"#e9c6c6",b:"#c58f8f"};return `<a class="cat ph rv" style="--a:${pp.a};--b:${pp.b};--d:${i*100}ms" data-l="${cn(c)[0]}" href="#/shop?c=${c.id}"><span>${cn(c)}</span></a>`}).join("")}</div></section>
 <section class="wrap"><div class="hd rv"><h2>${t("new")}</h2><a href="#/shop">${t("shop")} <span class="arw">→</span></a></div><div class="grid">${P.slice(0,4).map(card).join("")}</div></section>
 <section class="wrap"><div class="promo rv"><h2>-10 % sur votre première commande</h2><p>Code <code>BIENVENUE</code> à saisir dans le panier.</p><a class="btn" style="background:#fff;color:#111;border-color:#fff" href="#/shop">${t("cta")}</a></div></section>
-<section class="wrap"><div class="revs">${[["Ines","Robe magnifique, livrée en 48 h. Qualité au rendez-vous !"],["Rim","Commande via WhatsApp en 1 minute, très pratique."],["Sarra","Le hoodie est ultra confortable. Je recommande."]].map((r,i)=>`<div class="rev rv" style="--d:${i*100}ms"><i>★★★★★</i><p>${r[1]}</p><b>${r[0]}</b></div>`).join("")}</div></section>`;
+<section class="wrap"><div class="revs">${[["Ines","Robe magnifique, livrée en 48 h. Qualité au rendez-vous !"],["Rim","Commande via WhatsApp en 1 minute, très pratique."],["Sarra","Le hoodie est ultra confortable. Je recommande."]].map((r,i)=>`<div class="rev rv" style="--d:${i*100}ms"><i>★★★★★</i><p>${r[1]}</p><b>${r[0]} · avis d'exemple</b></div>`).join("")}</div></section>`;
 
 function shopGrid(){
  let l=P.filter(p=>(shopC==="all"||p.c===shopC)&&(nm(p)+p.n.fr).toLowerCase().includes(sq.q.toLowerCase()));
